@@ -1,0 +1,199 @@
+/* ============================================================
+   PDFEditLite — Viewer Styles
+   ============================================================ */
+
+.viewer {
+  flex: 1;
+  position: relative;
+  overflow: auto;
+  background: var(--color-viewer-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.viewer__pages {
+  position: relative;
+  padding: var(--space-lg) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 100%;
+}
+
+/* Individual page wrapper */
+.viewer__page {
+  position: relative;
+  background: var(--color-surface);
+  box-shadow: 0 1px 4px var(--color-page-shadow), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  border-radius: 1px;
+}
+
+.viewer__page canvas {
+  display: block;
+}
+
+/* Annotation overlay layer (sits on top of the PDF canvas) */
+.viewer__page-annotation-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.viewer__page-annotation-layer--active {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+/* Text layer for selection (pdf.js renders this) */
+.viewer__page-text-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  opacity: 0.25;
+  line-height: 1;
+}
+
+.viewer__page-text-layer > span {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  transform-origin: 0% 0%;
+}
+
+.viewer__page-text-layer ::selection {
+  background: rgba(20, 115, 230, 0.35);
+}
+
+/* Form field overlay layer */
+.viewer__page-form-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.viewer__page-form-layer input,
+.viewer__page-form-layer select,
+.viewer__page-form-layer textarea {
+  pointer-events: auto;
+}
+
+/* --- Welcome Screen --- */
+.viewer__welcome {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-viewer-bg);
+}
+
+.welcome__content {
+  text-align: center;
+  max-width: 400px;
+  padding: var(--space-2xl);
+}
+
+.welcome__icon {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xl);
+  opacity: 0.5;
+}
+
+.welcome__title {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.welcome__subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-xl);
+}
+
+.welcome__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-xl);
+  background: var(--color-accent);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family);
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.welcome__btn:hover {
+  background: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+.welcome__btn:active {
+  background: var(--color-accent-active);
+  transform: translateY(0);
+}
+
+.welcome__hint {
+  margin-top: var(--space-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* --- Drag overlay (when dragging a file over the window) --- */
+.viewer--drag-over::after {
+  content: 'Drop PDF here';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 115, 230, 0.1);
+  border: 3px dashed var(--color-accent);
+  border-radius: var(--radius-md);
+  margin: var(--space-lg);
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--color-accent);
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* Loading spinner for pages */
+.viewer__page-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.viewer__page-loading::after {
+  content: '';
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

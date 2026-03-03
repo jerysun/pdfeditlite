@@ -1,0 +1,211 @@
+/* ============================================================
+   PDFEditLite — Toolbar Styles
+   ============================================================ */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--toolbar-height);
+  background: var(--color-toolbar-bg);
+  border-bottom: 1px solid var(--color-toolbar-border);
+  padding: 0 var(--space-md);
+  z-index: var(--z-toolbar);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.toolbar__left,
+.toolbar__center,
+.toolbar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.toolbar__center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.toolbar__btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-toolbar-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.toolbar__btn:hover:not(:disabled) {
+  background: var(--color-toolbar-hover);
+  color: #ffffff;
+}
+
+.toolbar__btn:active:not(:disabled) {
+  background: var(--color-toolbar-active);
+}
+
+.toolbar__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.toolbar__btn--small {
+  padding: 4px 6px;
+}
+
+.toolbar__btn--active {
+  background: var(--color-toolbar-active);
+  color: #ffffff;
+}
+
+.toolbar__separator {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.15);
+  margin: 0 var(--space-xs);
+}
+
+/* Page navigation */
+.toolbar__page-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-toolbar-text);
+  font-size: var(--font-size-sm);
+}
+
+.toolbar__page-input {
+  width: 44px;
+  padding: 3px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-toolbar-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  text-align: center;
+  outline: none;
+  -moz-appearance: textfield;
+}
+
+.toolbar__page-input::-webkit-inner-spin-button,
+.toolbar__page-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+.toolbar__page-input:focus {
+  border-color: var(--color-accent);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.toolbar__page-input:disabled {
+  opacity: 0.5;
+}
+
+.toolbar__page-separator {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.toolbar__page-total {
+  min-width: 24px;
+}
+
+/* Zoom select */
+.toolbar__zoom-select {
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-toolbar-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  outline: none;
+}
+
+.toolbar__zoom-select:focus {
+  border-color: var(--color-accent);
+}
+
+.toolbar__zoom-select:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.toolbar__zoom-select option {
+  background: var(--color-toolbar-bg);
+  color: var(--color-toolbar-text);
+}
+
+/* --- Annotation Floating Toolbar --- */
+.annotation-toolbar {
+  position: fixed;
+  bottom: var(--space-xl);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-toolbar-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), 0 1px 4px rgba(0, 0, 0, 0.15);
+  z-index: var(--z-annotation-toolbar);
+}
+
+.annotation-toolbar[hidden] {
+  display: none;
+}
+
+.annotation-toolbar .toolbar__btn {
+  padding: 8px 12px;
+}
+
+.annotation-toolbar .toolbar__btn--active {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* Color picker in annotation toolbar */
+.annotation-toolbar__color-picker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 var(--space-sm);
+}
+
+.annotation-toolbar__color-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.annotation-toolbar__color-swatch:hover {
+  transform: scale(1.15);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.annotation-toolbar__color-swatch--active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+/* Stroke width slider */
+.annotation-toolbar__size-slider {
+  width: 60px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}

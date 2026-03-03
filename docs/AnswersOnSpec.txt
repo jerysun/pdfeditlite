@@ -1,0 +1,22 @@
+Anwsers on Spec issues asked by Claude agent
+
+1. Platform/Framework - Web app (HTML/CSS/JS with pdf.js)
+2. Architecture style — Single-page app
+3. Deployment target — self-hosted web
+4. MVP scope - Both Easy and Medium. They're not optional but the subtasks, you need finish them one by one.
+5. Future scope - Eventually need all of them including the hard one.
+6. It must look and feel like Adobe Acrobat.
+7. Dark mode - Do not need it.
+8. Key UI elements - Need all of them:
+ - Toolbar layout (top bar, sidebar, floating)
+ - Thumbnail sidebar for page navigation
+ - Tab support for multiple open PDFs
+9. Performance — Mmust handle 500-page PDFs smoothly. Optimize your code to reach the high performance.
+10. Offline support - Must work entirely offline.
+11. Accessibility - No speical requirements, just for the regular common person.
+12. Internationalization - UI needs only English, don't need multi-language support.
+13. PDF types - Support encrypted/password-protected PDFs. About PDFs with embedded multimedia, just do the same as Adobe Acrobat.
+14. File size limits - Reach the same standard as Adobe Acrobat.
+15. Browser support - Should support Chrome, Edge and Firefox. It needs to support the latest version and the versions released in 2025 too.
+16. Definition of done - It should allow people to edit the PDF files and fill in any forms in PDF files.
+17. Testing expectations - Write at least Unit tests in the first release.

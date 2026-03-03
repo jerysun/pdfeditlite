@@ -1,0 +1,270 @@
+/* ============================================================
+   PDFEditLite — Global Styles & Design Tokens
+   Inspired by Adobe Acrobat's visual language
+   ============================================================ */
+
+/* --- Reset --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* --- Custom Properties (Acrobat Palette) --- */
+:root {
+  /* Primary colors */
+  --color-bg: #f0f0f0;
+  --color-surface: #ffffff;
+  --color-accent: #1473e6;
+  --color-accent-hover: #0f5fc2;
+  --color-accent-active: #0b4a99;
+
+  /* Toolbar */
+  --color-toolbar-bg: #323639;
+  --color-toolbar-text: #e0e0e0;
+  --color-toolbar-hover: #454a4e;
+  --color-toolbar-active: #1473e6;
+  --color-toolbar-border: #25282b;
+
+  /* Sidebar */
+  --color-sidebar-bg: #f7f7f7;
+  --color-sidebar-border: #d9d9d9;
+  --color-sidebar-text: #4b4b4b;
+  --color-sidebar-thumb-bg: #ffffff;
+  --color-sidebar-thumb-border: #d1d1d1;
+  --color-sidebar-thumb-active: #1473e6;
+
+  /* Tabs */
+  --color-tab-bg: #404447;
+  --color-tab-active-bg: #f0f0f0;
+  --color-tab-text: #b0b0b0;
+  --color-tab-active-text: #323639;
+  --color-tab-hover: #505558;
+  --color-tab-border: #25282b;
+
+  /* Viewer */
+  --color-viewer-bg: #e8e8e8;
+  --color-page-shadow: rgba(0, 0, 0, 0.15);
+
+  /* Dialogs */
+  --color-dialog-overlay: rgba(0, 0, 0, 0.45);
+  --color-dialog-bg: #ffffff;
+  --color-dialog-border: #d9d9d9;
+
+  /* Text */
+  --color-text-primary: #323639;
+  --color-text-secondary: #6e6e6e;
+  --color-text-muted: #999999;
+  --color-text-on-dark: #e0e0e0;
+
+  /* Status */
+  --color-danger: #d7373f;
+  --color-warning: #e68619;
+  --color-success: #2d9d78;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+
+  /* Layout */
+  --toolbar-height: 48px;
+  --tab-bar-height: 34px;
+  --sidebar-width: 220px;
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-lg: 14px;
+  --font-size-xl: 16px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 28px;
+
+  /* Borders */
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Transitions */
+  --transition-fast: 120ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 350ms ease;
+
+  /* Z-index layers */
+  --z-sidebar: 10;
+  --z-toolbar: 20;
+  --z-tabs: 15;
+  --z-annotation-toolbar: 25;
+  --z-dialog-overlay: 100;
+  --z-dialog: 110;
+}
+
+/* --- Base --- */
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* --- App Layout --- */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- Scrollbar Styling --- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
+  background-clip: content-box;
+}
+
+/* --- Dialog Base --- */
+.dialog {
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 0;
+  background: var(--color-dialog-bg);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 2px 8px rgba(0, 0, 0, 0.1);
+  max-width: 480px;
+  width: 90%;
+}
+
+.dialog::backdrop {
+  background: var(--color-dialog-overlay);
+}
+
+.dialog__content {
+  padding: var(--space-xl);
+}
+
+.dialog__title {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+  color: var(--color-text-primary);
+}
+
+.dialog__text {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-lg);
+  line-height: 1.5;
+}
+
+.dialog__input {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-dialog-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family);
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-lg);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.dialog__input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(20, 115, 230, 0.2);
+}
+
+.dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.dialog__btn {
+  padding: var(--space-sm) var(--space-lg);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.dialog__btn--primary {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.dialog__btn--primary:hover {
+  background: var(--color-accent-hover);
+}
+
+.dialog__btn--secondary {
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.dialog__btn--secondary:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.dialog__file-list {
+  min-height: 100px;
+  max-height: 250px;
+  overflow-y: auto;
+  border: 1px solid var(--color-dialog-border);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-lg);
+  padding: var(--space-sm);
+}
+
+/* --- Utility --- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

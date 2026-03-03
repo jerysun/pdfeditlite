@@ -1,0 +1,140 @@
+/* ============================================================
+   PDFEditLite — Tab Bar Styles
+   ============================================================ */
+
+.tab-bar {
+  display: flex;
+  align-items: stretch;
+  height: var(--tab-bar-height);
+  background: var(--color-tab-bg);
+  border-bottom: 1px solid var(--color-tab-border);
+  overflow-x: auto;
+  overflow-y: hidden;
+  z-index: var(--z-tabs);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.tab-bar::-webkit-scrollbar {
+  height: 3px;
+}
+
+.tab-bar__list {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+
+/* Individual tab */
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 var(--space-md);
+  min-width: 120px;
+  max-width: 200px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--color-tab-border);
+  color: var(--color-tab-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  position: relative;
+}
+
+.tab:hover {
+  background: var(--color-tab-hover);
+  color: #ffffff;
+}
+
+.tab--active {
+  background: var(--color-tab-active-bg);
+  color: var(--color-tab-active-text);
+}
+
+.tab--active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-accent);
+}
+
+.tab__icon {
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.tab--active .tab__icon {
+  opacity: 1;
+  color: var(--color-accent);
+}
+
+.tab__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  text-align: left;
+}
+
+.tab__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--transition-fast), background-color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.tab:hover .tab__close,
+.tab--active .tab__close {
+  opacity: 0.6;
+}
+
+.tab__close:hover {
+  opacity: 1 !important;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.tab--active .tab__close:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Modified indicator (unsaved dot) */
+.tab__modified {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex-shrink: 0;
+  display: none;
+}
+
+.tab--modified .tab__modified {
+  display: block;
+}
+
+.tab--modified .tab__close {
+  display: none;
+}
+
+.tab--modified:hover .tab__modified {
+  display: none;
+}
+
+.tab--modified:hover .tab__close {
+  display: flex;
+}
